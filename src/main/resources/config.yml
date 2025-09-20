@@ -1,0 +1,20 @@
+# If the number of online players exceeds this amount, the plugin will stop chunk generation
+# Set to -1 to generate regardless of player count
+max-player-count: 0
+# Time in seconds to wait after chunk generation is paused before trying again
+cooldown-time: 60
+# Time in seconds between when the plugin checks the server's player count and TPS
+# and decides whether to pause/resume chunk generation
+# The plugin also checks on player join/quit and after each chunk generated
+periodic-check-time: 30
+
+# If the TPS falls below this amount, the plugin will stop chunk generation
+# Set to 0 to generate regardless of TPS
+# WARNING: In modern versions, chunk generation is done on a separate thread, so limiting by TPS may not work as expected
+min-tps: 0.0
+# When true, the plugin will allow chunk generation when there are no players on the server,
+# regardless of current TPS
+ignore-tps-when-empty: true
+
+# Whether to send debug logs to console
+debug: false
