@@ -1,5 +1,8 @@
 name: ChunkDeputy
 version: '${version}'
+description: "Toggles Chunky generation based on the server's player count / TPS"
+authors: [ Tis_awesomeness ]
+website: tis.codes
 main: com.tisawesomeness.chunkdeputy.ChunkDeputy
 api-version: '1.18'
 depend: [Chunky]
