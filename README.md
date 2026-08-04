@@ -3,6 +3,8 @@
 Toggles [Chunky](https://github.com/pop4959/Chunky) chunk generation based on the server's player count.
 Currently in testing phase.
 
+**Version:** 1.18.2+ Spigot/Paper
+
 If your Minecraft server suffers from chunk generation lag and has periods of high and low player activity, ChunkDeputy
 can use Chunky to offload that chunk generation to periods of low player impact (or no player impact).
 

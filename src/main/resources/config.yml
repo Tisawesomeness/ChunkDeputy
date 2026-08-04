@@ -11,6 +11,7 @@ periodic-check-time: 30
 # If the TPS falls below this amount, the plugin will stop chunk generation
 # Set to 0 to generate regardless of TPS
 # WARNING: In modern versions, chunk generation is done on a separate thread, so limiting by TPS may not work as expected
+# WARNING: Only supported on Paper
 min-tps: 0.0
 # When true, the plugin will allow chunk generation when there are no players on the server,
 # regardless of current TPS

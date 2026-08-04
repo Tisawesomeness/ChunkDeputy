@@ -11,6 +11,7 @@ import org.popcraft.chunky.api.ChunkyAPI;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.lang.reflect.Method;
 import java.time.Instant;
 import java.util.*;
 
@@ -45,6 +46,7 @@ public final class ChunkDeputy extends JavaPlugin {
         if (chunkyCommand == null) {
             err("Could not retrieve /chunky command, disabling!");
             getServer().getPluginManager().disablePlugin(this);
+            return;
         }
 
         saveDefaultConfig();
@@ -63,7 +65,7 @@ public final class ChunkDeputy extends JavaPlugin {
         long updatePeriod = config.periodicCheckTime().toSeconds() * 20;
         getServer().getScheduler().runTaskTimer(this, () -> {
             updateTasks();
-            debug(debugConditions(getWorlds().isEmpty() ? "world" : getWorlds().getFirst()));
+            debug(debugConditions(getWorlds().isEmpty() ? "world" : getWorlds().get(0)));
         }, updatePeriod, updatePeriod);
 
         getCommand("chunkdeputy").setExecutor(new ChunkDeputyCommand(this));
@@ -156,12 +158,21 @@ public final class ChunkDeputy extends JavaPlugin {
         if (config.ignoreTPSWhenEmpty() && playerCount <= 0) {
             return true;
         }
-        return (config.maxPlayerCount() == -1 || playerCount <= config.maxPlayerCount()) && getTPS() >= config.minTPS();
+        if (-1 < config.maxPlayerCount() && config.maxPlayerCount() < playerCount) {
+            return false;
+        }
+        double tps = getTPS();
+        return Double.isNaN(tps) || tps >= config.minTPS();
     }
+    // Only works on Paper
     private double getTPS() {
-        return Bukkit.getTPS()[0];
-        // Seriously Spigot? No API method for TPS?
-//        return ((CraftServer) getServer()).getHandle().getServer().recentTps[0];
+        try {
+            Method method = Bukkit.class.getMethod("getTPS");
+            double[] tps = (double[]) method.invoke(null);
+            return tps[0];
+        } catch (ReflectiveOperationException e) {
+            return Double.NaN;
+        }
     }
     private boolean isGenerationOffCooldown() {
         if (cooldownStartTime == null) {
